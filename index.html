@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABS Power Guard</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Cairo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #00f5ff, #7c3aed, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glow-effect {
+      box-shadow: 0 0 30px rgba(0, 245, 255, 0.3), 0 0 60px rgba(124, 58, 237, 0.2);
+    }
+    
+    .card-glow:hover {
+      box-shadow: 0 0 40px rgba(0, 245, 255, 0.4), 0 0 80px rgba(124, 58, 237, 0.3);
+      transform: translateY(-5px);
+    }
+    
+    .team-member {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .team-member:nth-child(1) { animation-delay: 0s; }
+    .team-member:nth-child(2) { animation-delay: 0.3s; }
+    .team-member:nth-child(3) { animation-delay: 0.6s; }
+    .team-member:nth-child(4) { animation-delay: 0.9s; }
+    .team-member:nth-child(5) { animation-delay: 1.2s; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 245, 255, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(0, 245, 255, 0.8), 0 0 60px rgba(124, 58, 237, 0.4); }
+    }
+    
+    .pulse-border {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .bg-grid {
+      background-image: 
+        linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00f5ff, #7c3aed, #00f5ff, transparent);
+    }
+    
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 1rem;
+    }
+    
+    .video-container iframe,
+    .video-container video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+    }
+    
+    .video-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-radius: 1rem;
+      border: 2px dashed #00f5ff;
+    }
+    
+    .image-placeholder {
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      border-radius: 1rem;
+      border: 2px dashed #00f5ff;
+    }
+    
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00f5ff, #7c3aed);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .component-card {
+      background: linear-gradient(135deg, rgba(26, 26, 46, 0.9) 0%, rgba(22, 33, 62, 0.9) 100%);
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .component-card:hover {
+      border-color: rgba(0, 245, 255, 0.5);
+      transform: scale(1.02);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-[#0a0a0f] text-gray-100 overflow-auto">
+  <div class="w-full min-h-full bg-grid"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/90 backdrop-blur-lg border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="font-orbitron text-xl font-bold gradient-text">
+       ABS Power Guard
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#hero" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors py-2">Home</a> <a href="#introduction" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors py-2">Introduction</a> <a href="#conventional" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors py-2">Conventional System</a> <a href="#solution" class="nav-link text-gray-300 hover:text-cyan-400 transition-colors py-2">Our Solution</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="hero" class="relative min-h-screen flex items-center justify-center pt-20 pb-16 px-4">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+     <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative z-10 text-center max-w-6xl mx-auto"><!-- Project Title -->
+     <div class="mb-8">
+      <h1 id="project-title" class="font-orbitron text-5xl md:text-7xl lg:text-8xl font-black gradient-text mb-4 tracking-wider">ABS Power Guard</h1>
+      <div class="flex items-center justify-center gap-3 text-cyan-400">
+       <div class="h-px w-16 bg-gradient-to-r from-transparent to-cyan-400"></div><i data-lucide="shield-check" class="w-6 h-6"></i> <span class="text-lg font-medium">Design and Implementation of a Power Supply System for ABS Unit in Hybrid Vehicles</span> <i data-lucide="shield-check" class="w-6 h-6"></i>
+       <div class="h-px w-16 bg-gradient-to-l from-transparent to-cyan-400"></div>
+      </div>
+     </div><!-- Supervisor -->
+     <div class="mb-16 p-6 rounded-2xl bg-gradient-to-r from-purple-900/30 to-cyan-900/30 border border-purple-500/30 inline-block glow-effect">
+      <div class="flex items-center gap-4">
+       <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-8 h-8 text-white"></i>
+       </div>
+       <div class="text-left">
+        <p class="text-gray-400 text-sm mb-1">Project Supervisor</p>
+        <p id="supervisor-name" class="font-orbitron text-2xl font-bold text-white">Dr. Hisham Al-Salem </p>
+       </div>
+      </div>
+     </div><!-- Team Members -->
+     <div class="mb-8">
+      <h3 class="text-2xl font-bold text-cyan-400 mb-8 flex items-center justify-center gap-3"><i data-lucide="users" class="w-6 h-6"></i> Team Members</h3>
+      <div class="flex flex-wrap justify-center gap-8 md:gap-12"><!-- Team Member 1 -->
+       <div class="team-member flex flex-col items-center">
+        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-cyan-400 via-purple-500 to-amber-400 p-1 pulse-border">
+         <div class="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center"><i data-lucide="user" class="w-12 h-12 text-cyan-400"></i>
+         </div>
+        </div>
+        <p class="mt-4 font-semibold text-white"> Badr Ahmad </p>
+       </div><!-- Team Member 2 -->
+       <div class="team-member flex flex-col items-center">
+        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-purple-400 via-cyan-500 to-pink-400 p-1 pulse-border">
+         <div class="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center"><i data-lucide="user" class="w-12 h-12 text-purple-400"></i>
+         </div>
+        </div>
+        <p class="mt-4 font-semibold text-white"> Hashem Al-Abadi </p>
+       </div><!-- Team Member 3 -->
+       <div class="team-member flex flex-col items-center">
+        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-amber-400 via-red-500 to-purple-400 p-1 pulse-border">
+         <div class="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center"><i data-lucide="user" class="w-12 h-12 text-amber-400"></i>
+         </div>
+        </div>
+        <p class="mt-4 font-semibold text-white"> Ayham Al-Mrayat </p>
+       </div><!-- Team Member 4 -->
+       <div class="team-member flex flex-col items-center">
+        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-green-400 via-cyan-500 to-blue-400 p-1 pulse-border">
+         <div class="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center"><i data-lucide="user" class="w-12 h-12 text-green-400"></i>
+         </div>
+        </div>
+        <p class="mt-4 font-semibold text-white"> Suhib Al-Khawaldeh </p>
+       </div><!-- Team Member 5 -->
+       <div class="team-member flex flex-col items-center">
+        <div class="w-28 h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-pink-400 via-purple-500 to-cyan-400 p-1 pulse-border">
+         <div class="w-full h-full rounded-full bg-[#1a1a2e] flex items-center justify-center"><i data-lucide="user" class="w-12 h-12 text-pink-400"></i>
+         </div>
+        </div>
+        <p class="mt-4 font-semibold text-white"> Mohammad Al-Khrabsheh </p>
+       </div>
+      </div>
+     </div><!-- Scroll Indicator -->
+     <div class="mt-12 animate-bounce"><a href="#introduction" class="text-cyan-400 hover:text-cyan-300 transition-colors"> <i data-lucide="chevron-down" class="w-10 h-10 mx-auto"></i> </a>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Introduction Section -->
+   <section id="introduction" class="relative py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-orbitron text-4xl md:text-5xl font-bold gradient-text mb-4">Introduction</h2>
+      <p class="text-gray-400">Overview &amp; Background</p>
+<!-- Background Video -->
+<div class="relative mb-12 rounded-2xl overflow-hidden">
+  <video 
+    class="w-full h-80 md:h-96 object-cover rounded-2xl" 
+    autoplay 
+    muted 
+    loop 
+    playsinline
+  >
+    <source src="pic/V_in.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent"></div>
+</div>
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent"></div>
+     </div><!-- Introduction Content -->
+     <div class="grid md:grid-cols-2 gap-8"><!-- Introduction -->
+      <div class="component-card p-8 rounded-2xl card-glow transition-all duration-300">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center"><i data-lucide="info" class="w-6 h-6 text-cyan-400"></i>
+        </div>
+        <h3 class="text-xl font-bold text-cyan-400">Introduction</h3>
+       </div>
+       <p class="text-gray-300 leading-relaxed text-left" dir="ltr">: “Our presentation will cover the core engineering problem, our analysis
+of the existing system, the proposed solution with its technical deep-dive, our
+simulation and validation results, and finally, our conclusions and future
+recommendations
+The core challenge is the single point of failure in the ABS power
+supply. Standard hybrid vehicles, like the Sonata and Optima we studied, power
+the critical ABS module from the auxiliary 12V battery. This battery is prone to
+degradation, creating a significant safety risk.
+</p>
+      </div>
+      <!-- Our Project Solution -->
+<div class="component-card p-8 rounded-2xl card-glow transition-all duration-300">
+  <div class="flex items-center gap-3 mb-6">
+    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
+      <i data-lucide="zap" class="w-6 h-6 text-purple-400"></i>
+    </div>
+    <h3 class="text-xl font-bold text-purple-400"> Problem status </h3>
+  </div>
+  <p class="text-gray-300 leading-relaxed text-left" dir="ltr">
+    To summarize the problem: voltage drops or failure of the 12V battery
+    lead to a complete loss of ABS functionality. This is unacceptable for a safety critical system. The goal is to engineer a solution that guarantees stable power
+  </p>
+</div>
+     <!-- Benefits -->
+     <div class="mt-8 component-card p-8 rounded-2xl card-glow transition-all duration-300">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center"><i data-lucide="check-circle" class="w-6 h-6 text-amber-400"></i>
+       </div>
+       <h3 class="text-xl font-bold text-amber-400">Benefits</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+       <div class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-green-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Ensures continuous operation of ABS under all conditions</p>
+       </div>
+       <div class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-green-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Enhances vehicle safety and braking reliability</p>
+       </div>
+       <div class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-green-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Eliminates the risk of ABS failure due to low main battery voltage</p>
+       </div>
+       <div class="flex items-start gap-3"><i data-lucide="check" class="w-5 h-5 text-green-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Provides a practical demonstration of how dedicated power systems can improve critical automotive functions</p>
+       </div>
+      </div>
+     </div><!-- Summary -->
+     <!-- <div class="mt-8 component-card p-8 rounded-2xl card-glow transition-all duration-300 border-l-4 border-cyan-400">
+      <div class="flex items-center gap-3 mb-4"><i data-lucide="file-text" class="w-6 h-6 text-cyan-400"></i>
+       <h3 class="text-xl font-bold text-cyan-400">Summary</h3>
+      </div>
+      <p class="text-gray-300 leading-relaxed">This project addresses the critical problem of ABS dependency on the main battery, offering an innovative solution that guarantees safety and reliability in modern vehicles.</p>
+     </div>
+    </div> -->
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Conventional System Section -->
+   <section id="conventional" class="relative py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-orbitron text-4xl md:text-5xl font-bold gradient-text mb-4">Conventional System</h2>
+      <p class="text-gray-400">ABS Without High-Voltage Battery</p>
+<!-- Video Section – Conventional System -->
+<div class="mb-12 video-container glow-effect relative rounded-2xl overflow-hidden">
+  <video 
+    class="w-full h-80 md:h-96 object-cover rounded-2xl" 
+    autoplay 
+    muted 
+    loop 
+    playsinline
+  >
+    <source src="pic/V_abs.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent"></div>
+</div>
+     </div><!-- Content -->
+     <div class="component-card p-8 rounded-2xl card-glow transition-all duration-300 mb-8">
+      <p class="text-gray-300 leading-relaxed mb-6">In conventional vehicles, the ABS system draws all its power from the main car battery. The main battery not only powers the ABS, but also supplies electricity to multiple other components simultaneously, such as:</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+       <div class="bg-[#0a0a0f] p-4 rounded-xl text-center"><i data-lucide="sun" class="w-8 h-8 text-yellow-400 mx-auto mb-2"></i>
+        <p class="text-gray-400 text-sm">Headlights &amp; Taillights</p>
+       </div>
+       <div class="bg-[#0a0a0f] p-4 rounded-xl text-center"><i data-lucide="speaker" class="w-8 h-8 text-purple-400 mx-auto mb-2"></i>
+        <p class="text-gray-400 text-sm">Audio &amp; Infotainment</p>
+       </div>
+       <div class="bg-[#0a0a0f] p-4 rounded-xl text-center"><i data-lucide="cpu" class="w-8 h-8 text-cyan-400 mx-auto mb-2"></i>
+        <p class="text-gray-400 text-sm">Engine Control Systems</p>
+       </div>
+       <div class="bg-[#0a0a0f] p-4 rounded-xl text-center"><i data-lucide="monitor" class="w-8 h-8 text-green-400 mx-auto mb-2"></i>
+        <p class="text-gray-400 text-sm">Computers &amp; Sensors</p>
+       </div>
+      </div>
+      <p class="text-gray-300 leading-relaxed mb-6">Because all these systems share the same battery, the available voltage and current for the ABS can fluctuate depending on how much other devices are using.</p>
+     </div><!-- Consequences -->
+     <div class="component-card p-8 rounded-2xl border-l-4 border-red-500">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-6 h-6 text-red-400"></i>
+       </div>
+       <h3 class="text-xl font-bold text-red-400">Consequences</h3>
+      </div>
+      <div class="space-y-4">
+       <div class="flex items-start gap-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Reduced performance of the ABS during high power demand</p>
+       </div>
+       <div class="flex items-start gap-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Risk of ABS malfunction or delayed response</p>
+       </div>
+       <div class="flex items-start gap-3"><i data-lucide="x-circle" class="w-5 h-5 text-red-400 mt-1 flex-shrink-0"></i>
+        <p class="text-gray-300">Potential safety hazards during critical braking situations</p>
+       </div>
+      </div>
+     </div><!-- Summary - Conventional System -->
+     <div class="component-card p-8 rounded-2xl card-glow transition-all duration-300 border-l-4 border-cyan-400 mt-8">
+      <div class="flex items-center gap-3 mb-4"><i data-lucide="file-text" class="w-6 h-6 text-cyan-400"></i>
+       <h3 class="text-xl font-bold text-cyan-400">Summary - Conventional System</h3>
+      </div>
+      <p class="text-gray-300 leading-relaxed">In a conventional ABS system, the dependency on a single main battery creates critical vulnerabilities. When the main battery is heavily loaded with multiple electrical components, the ABS may not receive sufficient and stable voltage, compromising braking performance and vehicle safety during emergency situations.</p>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Solution Section -->
+   <section id="solution" class="relative py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 class="font-orbitron text-4xl md:text-5xl font-bold gradient-text mb-4">Our Solution</h2>
+      <p class="text-gray-400">High-Voltage Battery – ABS with Dedicated Power</p>
+     <!-- Video Section – Solution System -->
+<div class="mb-12 video-container glow-effect relative rounded-2xl overflow-hidden">
+  <video 
+    class="w-full h-80 md:h-96 object-cover rounded-2xl" 
+    autoplay 
+    muted 
+    loop 
+    playsinline
+  >
+    <source src="pic/V_abb.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent"></div>
+</div>
+     </div><!-- Content -->
+     <div class="component-card p-8 rounded-2xl card-glow transition-all duration-300 mb-8">
+      <p class="text-gray-300 leading-relaxed mb-6">Our project introduces a high-voltage dedicated battery specifically for the ABS system, connected via a Buck Converter. This battery provides a stable and independent power supply, ensuring that the ABS always receives the voltage it needs to operate optimally.</p>
+     </div><!-- Improvements and Benefits -->
+     <div class="component-card p-8 rounded-2xl border-l-4 border-green-500 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center"><i data-lucide="trending-up" class="w-6 h-6 text-green-400"></i>
+       </div>
+       <h3 class="text-xl font-bold text-green-400">Improvements and Benefits</h3>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+       <div class="bg-[#0a0a0f] p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-3"><i data-lucide="gauge" class="w-6 h-6 text-cyan-400"></i>
+         <h4 class="font-bold text-cyan-400">Consistent Performance</h4>
+        </div>
+        <p class="text-gray-400 text-sm">The ABS operates reliably regardless of the main battery's condition.</p>
+       </div>
+       <div class="bg-[#0a0a0f] p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-3"><i data-lucide="shield" class="w-6 h-6 text-green-400"></i>
+         <h4 class="font-bold text-green-400">Enhanced Safety</h4>
+        </div>
+        <p class="text-gray-400 text-sm">Continuous power supply reduces the risk of braking failure during critical situations.</p>
+       </div>
+       <div class="bg-[#0a0a0f] p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-3"><i data-lucide="zap" class="w-6 h-6 text-yellow-400"></i>
+         <h4 class="font-bold text-yellow-400">Stable Voltage</h4>
+        </div>
+        <p class="text-gray-400 text-sm">The main battery no longer shares power with lights, speakers, and other electronic systems.</p>
+       </div>
+       <div class="bg-[#0a0a0f] p-6 rounded-xl">
+        <div class="flex items-center gap-3 mb-3"><i data-lucide="car" class="w-6 h-6 text-purple-400"></i>
+         <h4 class="font-bold text-purple-400">Reliable Operation</h4>
+        </div>
+        <p class="text-gray-400 text-sm">Even when multiple components are active, the braking system maintains full functionality.</p>
+       </div>
+      </div>
+     </div><!-- System Installation Image -->
+     <div class="component-card p-8 rounded-2xl card-glow transition-all duration-300 mb-8">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center"><i data-lucide="wrench" class="w-6 h-6 text-cyan-400"></i>
+       </div>
+       <h3 class="text-xl font-bold text-cyan-400">System Installation &amp; Components</h3>
+      </div><!-- Image Placeholder -->
+<div class="mb-8 rounded-2xl overflow-hidden">
+  <img 
+    src="pic/img.jpeg" 
+    alt="System Diagram"
+    class="w-full h-auto object-contain"
+  >
+</div>
+      <p class="text-gray-300 leading-relaxed text-left mb-6" dir="ltr">The high-voltage battery dedicated to the ABS is installed as a separate unit within the vehicle. To safely connect this battery to the ABS system, a Buck Converter is used.</p><!-- Why Buck Converter -->
+      <div class="bg-[#0a0a0f] p-6 rounded-xl mb-6">
+       <h4 class="font-bold text-purple-400 mb-4 flex items-center gap-2"><i data-lucide="help-circle" class="w-5 h-5"></i> Why the Buck Converter is Needed</h4>
+       <div class="space-y-3">
+        <div class="flex items-start gap-3"><i data-lucide="arrow-right" class="w-5 h-5 text-purple-400 mt-1 flex-shrink-0"></i>
+         <p class="text-gray-400 text-left" dir="ltr">The battery provides high voltage, which is too much for the ABS system's electronics.</p>
+        </div>
+        <div class="flex items-start gap-3"><i data-lucide="arrow-right" class="w-5 h-5 text-purple-400 mt-1 flex-shrink-0"></i>
+         <p class="text-gray-400 text-left" dir="ltr">The Buck Converter steps down the voltage to a safe, stable level suitable for the ABS.</p>
+        </div>
+        <div class="flex items-start gap-3"><i data-lucide="arrow-right" class="w-5 h-5 text-purple-400 mt-1 flex-shrink-0"></i>
+         <p class="text-gray-400 text-left" dir="ltr">It ensures consistent power delivery without overloading the ABS components.</p>
+        </div>
+       </div>
+      </div><!-- Main Components -->
+      <div class="bg-gradient-to-br from-cyan-900/30 to-purple-900/30 p-6 rounded-xl border border-cyan-500/30">
+       <h4 class="font-bold text-cyan-400 mb-4 flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5"></i> Main Components of the System</h4>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="text-center p-4">
+         <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-amber-500/20 flex items-center justify-center"><i data-lucide="battery-charging" class="w-8 h-8 text-amber-400"></i>
+         </div>
+         <p class="text-gray-300 text-sm">High-Voltage Battery</p>
+        </div>
+        <div class="text-center p-4">
+         <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-cyan-500/20 flex items-center justify-center"><i data-lucide="git-branch" class="w-8 h-8 text-cyan-400"></i>
+         </div>
+         <p class="text-gray-300 text-sm">Buck Converter</p>
+        </div>
+        <div class="text-center p-4">
+         <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-purple-500/20 flex items-center justify-center"><i data-lucide="disc" class="w-8 h-8 text-purple-400"></i>
+         </div>
+         <p class="text-gray-300 text-sm">ABS Module</p>
+        </div>
+        <div class="text-center p-4">
+         <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-green-500/20 flex items-center justify-center"><i data-lucide="cable" class="w-8 h-8 text-green-400"></i>
+         </div>
+         <p class="text-gray-300 text-sm">Wiring Harness</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Section Divider -->
+   <div class="section-divider"></div><!-- Footer -->
+   <footer class="py-12 px-4 bg-[#050508]">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="font-orbitron text-2xl font-bold gradient-text mb-4">
+      ABS Power Guard
+     </div>
+     <p class="text-gray-500 mb-6">Graduation Project - ABS Power Guard System</p>
+     <div class="flex items-center justify-center gap-2 text-gray-600"><i data-lucide="copyright" class="w-4 h-4"></i> <span>2025 All Rights Reserved</span>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      project_title: 'ABS Power Guard',
+      supervisor_name: 'Dr. Osama Dabash',
+      background_color: '#0a0a0f',
+      surface_color: '#1a1a2e',
+      text_color: '#f3f4f6',
+      primary_color: '#00f5ff',
+      secondary_color: '#7c3aed',
+      font_family: 'Cairo',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const projectTitle = document.getElementById('project-title');
+      const supervisorName = document.getElementById('supervisor-name');
+      
+      if (projectTitle) {
+        projectTitle.textContent = config.project_title || defaultConfig.project_title;
+      }
+      
+      if (supervisorName) {
+        supervisorName.textContent = config.supervisor_name || defaultConfig.supervisor_name;
+      }
+
+      const customFont = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${customFont}, Cairo, sans-serif`;
+      
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['project_title', config.project_title || defaultConfig.project_title],
+        ['supervisor_name', config.supervisor_name || defaultConfig.supervisor_name]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e4acfe371d524a9',t:'MTc3NDkxMjQ4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
